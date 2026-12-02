@@ -120,8 +120,14 @@ a { color: var(--accent); }
 .guide form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .guide input[type=email] { flex: 1 1 240px; min-width: 0; font: 17px var(--font-body); padding: 12px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
 .guide .btn { margin-top: 0; }
+.consent { display: flex; gap: 8px; align-items: flex-start; }
+.consent input { margin-top: 4px; }
 #guide-msg { margin-top: 10px; font-size: 15px; }
 
+.cform { display: grid; gap: 6px; max-width: 520px; margin-top: 8px; }
+.cform input[type=text], .cform input[type=email], .cform textarea { font: 17px var(--font-body); padding: 12px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); width: 100%; }
+.cform .btn { justify-self: start; margin-top: 10px; }
+#contact-msg { margin-top: 10px; font-size: 15px; }
 .disclaimer { font-size: 14px; color: var(--muted); max-width: 760px; }
 footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 .ver { font-size: 11px; opacity: .6; margin-top: 10px; }
@@ -270,6 +276,37 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <p><a class="btn" href="https://calendly.com/ai_advisory/sme_intro_call">Book your free intro call</a></p>
   </section>
 
+  <section>
+    <div class="guide">
+      <h2>Join the <span data-brand>SubMatEx&trade;</span> community</h2>
+      <p>Stay current on AI hiring trends, platforms, and tools.</p>
+      <form id="guide-form" action="https://formspree.io/f/mzernqor" method="POST">
+        <label for="guide-email" class="small" style="width:100%">Email address</label>
+        <input id="guide-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+        <button class="btn" type="submit">Join the community</button>
+        <label class="small consent" style="width:100%"><input type="checkbox" name="consent" value="yes" required> I agree to receive emails from <span data-brand>SubMatEx&trade;</span>. I can unsubscribe at any time.</label>
+      </form>
+      <div id="guide-msg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="narrow">
+    <h2>Contact</h2>
+    <p>Have a question before booking a call? Send us a message and we'll reply by email.</p>
+    <form id="contact-form" class="cform" action="https://formspree.io/f/xjywndld" method="POST">
+      <label for="c-name" class="small">Name</label>
+      <input id="c-name" name="name" type="text" required autocomplete="name">
+      <label for="c-email" class="small">Email address</label>
+      <input id="c-email" name="email" type="email" required autocomplete="email">
+      <label for="c-msg" class="small">Message</label>
+      <textarea id="c-msg" name="message" rows="5" required></textarea>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+      <button class="btn" type="submit">Send message</button>
+    </form>
+    <div id="contact-msg" role="status" aria-live="polite"></div>
+  </section>
+
   <section id="disclaimer">
     <p class="disclaimer"><strong>Disclaimer:</strong> The job listings shown here are examples taken from public sources as of the date shown. Listings may be filled, paused, or removed at any time, and some may not be active. Contract rates are provided on the platforms and are not guaranteed. No assurance or guarantee is hereby made that any client will be accepted by any platform, matched with work, or earn any amount. Weiss's results are his own, and earnings vary by platform, project availability, and experience. Weiss is not endorsed by, and does not act on behalf of, any platform mentioned. This site is for general information only and is not financial, tax, legal, or career advice.</p>
     <p class="disclaimer"><strong>Referral disclosure:</strong> In the future, <span data-brand>SubMatEx&trade;</span> may earn a referral fee from some platforms if you apply or are hired through a link we provide.</p>
@@ -277,6 +314,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
   <footer>
     <div><span data-brand>SubMatEx&trade;</span> &middot; Subject Matter Express for Subject Matter Experts</div>
+    <div><a href="#contact">Contact</a> &middot; <a href="#disclaimer">Disclaimer</a></div>
     <div>&copy; 2026 <span data-brand>SubMatEx&trade;</span>. All rights reserved.</div>
   </footer>
 
@@ -306,6 +344,28 @@ document.querySelectorAll(".plan").forEach(function (card, _, all) {
   }
   card.addEventListener("click", pick);
   card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+});
+document.getElementById("guide-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var form = e.target, msg = document.getElementById("guide-msg");
+  msg.textContent = "Sending...";
+  fetch(form.action, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
+    .then(function (r) {
+      if (r.ok) { form.reset(); msg.textContent = "Thank you. You're on the list."; }
+      else { msg.textContent = "Something went wrong. Please try again."; }
+    })
+    .catch(function () { msg.textContent = "Something went wrong. Please try again."; });
+});
+document.getElementById("contact-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var form = e.target, msg = document.getElementById("contact-msg");
+  msg.textContent = "Sending...";
+  fetch(form.action, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
+    .then(function (r) {
+      if (r.ok) { form.reset(); msg.textContent = "Thank you. We'll reply by email."; }
+      else { msg.textContent = "Something went wrong. Please try again."; }
+    })
+    .catch(function () { msg.textContent = "Something went wrong. Please try again."; });
 });
 /* Early-client pricing ends after Dec 24, 2026 (Pacific). Afterwards show standard prices and hide the banners. */
 if (new Date() >= new Date("2026-12-25T08:00:00Z")) {

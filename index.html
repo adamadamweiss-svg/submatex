@@ -110,8 +110,6 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 </head>
 <body>
 
-<div class="draft">Draft preview. Pricing is not final. The guide signup is not connected yet.</div>
-
 <div class="wrap">
 
   <header>
@@ -242,19 +240,6 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   </section>
 
   <section>
-    <div class="guide">
-      <h2>Join the SubMatEx community</h2>
-      <p>Stay current on AI hiring trends, platforms, and tools. Subscribers will receive our "AI Trainer Roadmap" for free.</p>
-      <form id="guide-form">
-        <label for="guide-email" class="small" style="width:100%">Email address</label>
-        <input id="guide-email" type="email" required autocomplete="email" placeholder="you@example.com">
-        <button class="btn" type="submit">Send me the guide</button>
-      </form>
-      <div id="guide-msg" role="status" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section>
     <p class="disclaimer"><strong>Disclaimer:</strong> The job listings shown here are examples taken from public sources as of the date shown. Listings may be filled, paused, or removed at any time, and some may not be active. Contract rates are provided on the platforms and are not guaranteed. No assurance or guarantee is hereby made that any client will be accepted by any platform, matched with work, or earn any amount. Weiss's results are his own, and earnings vary by platform, project availability, and experience. Weiss is not endorsed by, and does not act on behalf of, any platform mentioned. This site is for general information only and is not financial, tax, legal, or career advice.</p>
   </section>
 
@@ -282,10 +267,6 @@ document.querySelectorAll(".pill").forEach(function (pill, _, all) {
       document.getElementById(other.getAttribute("aria-controls")).hidden = !on;
     });
   });
-});
-document.getElementById("guide-form").addEventListener("submit", function (e) {
-  e.preventDefault();
-  document.getElementById("guide-msg").textContent = "Preview only: signup is not connected yet.";
 });
 </script>
 </body>

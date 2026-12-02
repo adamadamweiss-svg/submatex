@@ -82,8 +82,11 @@ header, .narrow { max-width: 760px; }
 .jmeta { font-size: 14px; color: var(--muted); }
 
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 8px; }
-.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 26px; display: flex; flex-direction: column; }
-.plan.featured { border: 2px solid var(--accent); }
+.plan { background: var(--surface); border-radius: 10px; padding: 26px; display: flex; flex-direction: column; }
+.plan { cursor: pointer; border: 2px solid var(--line); transition: border-color .15s; }
+.plan:hover { border-color: var(--accent); }
+.plan:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.plan.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; background: var(--accent); color: var(--accent-fg); border-radius: 4px; padding: 4px 8px; margin-bottom: 12px; }
 .tag.none { background: transparent; color: var(--muted); padding-left: 0; }
 .price { font: 600 38px/1 var(--font-display); margin: 12px 0 4px; }
@@ -117,8 +120,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <div class="brandbar"><div class="brand" data-brand>SubMatEx&trade;</div><div class="brandsub">Subject Matter Express for Subject Matter Experts</div></div>
     <p class="welcome">Welcome to <span data-brand>SubMatEx&trade;</span>, a resource for finance, accounting and legal professionals who want to work as well-paid AI trainers and Subject Matter Experts.</p>
     <div class="kicker">AI expert advisory for finance, accounting and legal professionals</div>
-    <h1>I made $4k/week training AI. I can help you get hired to do it.</h1>
-    <p class="lede">AI labs pay experienced professionals to review and improve their models. Finding the right training job can be slow and confusing - but I figured it out. I've done hundreds of interviews and assessments, and won multiple AI training contracts. I'll help you optimize your chances to find the right AI training job without making all the mistakes that I did!</p>
+    <h1>I made $4k/week* training AI. I can help you get hired to do it.</h1>
+    <p class="lede">AI labs pay experienced professionals to review and improve their models. Finding the right training job can be slow and confusing - but I figured it out. I've done hundreds of interviews and assessments, and won multiple AI training contracts. I'll help you optimize your chances to find the right AI training job without making all the mistakes that I did!<br>- Adam Weiss, Founder, <span data-brand>SubMatEx&trade;</span><br><span class="small">(*Weekly earnings will vary; most weeks were $500-$2,000 based on task/hourly volume.)</span></p>
     <p class="note">Note: Results and earnings will vary by platform, rate, hours, and other factors. See <a href="#disclaimer">Disclaimer</a> for further information.</p>
     <a class="btn" href="#plans">View SME Packages</a>
   </header>
@@ -180,9 +183,9 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   <section id="plans">
     <h2>Sessions and prices</h2>
     <p>Each session is 90 minutes, 1:1 with Adam or a senior expert. Clients who pay before Dec 24, 2026 get the early-client price.</p>
-    <div class="plans">
+    <div class="plans" role="radiogroup" aria-label="Choose a package">
 
-      <article class="plan">
+      <article class="plan" role="radio" tabindex="0" aria-checked="false">
         <span class="tag none">First session</span>
         <h3>SME Launch</h3>
         <p class="tagline">The ideal starting point for new SME's</p>
@@ -196,7 +199,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
           <li>Create road map for job search</li>
         </ul>      </article>
 
-      <article class="plan">
+      <article class="plan" role="radio" tabindex="0" aria-checked="false">
         <span class="tag none">Second session, add-on</span>
         <h3>SME Ascend</h3>
         <p class="tagline">Right for you if you're an SME looking for more or better gigs</p>
@@ -210,7 +213,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
           <li>Help with onboarding for selected contracts as needed</li>
         </ul>      </article>
 
-      <article class="plan featured">
+      <article class="plan selected" role="radio" tabindex="0" aria-checked="true">
         <span class="tag">Both sessions together</span>
         <h3>Launch + Ascend</h3>
         <div class="price"><span class="was">$499</span>$399</div>
@@ -239,6 +242,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <h2>About Adam Weiss</h2>
     <p>Adam is a 20+ year veteran of Wall Street and finance and a serial entrepreneur. He became interested in AI and model training in 2025, and was hired by Mercor in January as a Subject Matter Expert in Finance. Since then, he's been on other contracts, including as a Senior AI Trainer for Micro1. Adam reports his best week of $4,000 came on his first Mercor contract, which lasted for months. Over the past year, Adam has completed hundreds of AI interviews, skills assessments and applications, and has joined dozens of expert networks and platforms.</p>
     <p>He is now sharing his expertise and using his proprietary tools to help other professionals become SME's and win AI training contracts.</p>
+    <p><a class="btn" href="https://calendly.com/ai_advisory/sme_intro_call">Schedule a Call</a></p>
   </section>
 
   <section id="disclaimer">
@@ -249,7 +253,6 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   <footer>
     <div><span data-brand>SubMatEx&trade;</span> &middot; Subject Matter Express for Subject Matter Experts</div>
     <div>&copy; 2026 <span data-brand>SubMatEx&trade;</span>. All rights reserved.</div>
-    <div class="ver">Draft v3 &middot; Dec 1, 2026</div>
   </footer>
 
 </div>
@@ -271,6 +274,13 @@ document.querySelectorAll(".pill").forEach(function (pill, _, all) {
       document.getElementById(other.getAttribute("aria-controls")).hidden = !on;
     });
   });
+});
+document.querySelectorAll(".plan").forEach(function (card, _, all) {
+  function pick() {
+    all.forEach(function (c) { var on = c === card; c.classList.toggle("selected", on); c.setAttribute("aria-checked", on ? "true" : "false"); });
+  }
+  card.addEventListener("click", pick);
+  card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
 });
 </script>
 </body>

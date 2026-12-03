@@ -57,8 +57,12 @@ section { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line)
 a { color: var(--accent); }
 .narrow { max-width: 760px; }
 .brandbar { margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.brandbar { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.logo { display: block; height: 56px; width: auto; }
+:root[data-theme="dark"] .logo { filter: brightness(0) invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo { filter: brightness(0) invert(1); } }
 .brand { font: 600 30px/1.1 var(--font-display); color: var(--accent); }
-.brandsub { font-size: 15px; color: var(--muted); margin-top: 4px; }
+.brandsub { font-size: 15px; color: var(--muted); }
 .ast { font-size: .7em; line-height: 0; vertical-align: super; margin-left: 1px; }
 .welcome { font-size: 20px; line-height: 1.5; font-weight: 500; margin: 0 0 18px; max-width: 60ch; }
 .divider { border: 0; border-top: 1px solid var(--line); margin: 34px 0 40px; }
@@ -67,6 +71,10 @@ a { color: var(--accent); }
 .hero .foot { max-width: 62ch; margin-left: auto; margin-right: auto; }
 .cta { margin-top: 22px; }
 .kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 14px; }
+.quote { margin: 26px auto 0; max-width: 60ch; text-align: left; border-left: 5px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; padding: 20px 24px; }
+.quote .lede { margin: 0; color: var(--fg); font-size: 19px; max-width: none; }
+.quote .sig { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 600; }
+.quote .sig img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .lede { font-size: 19px; color: var(--muted); margin-top: 18px; max-width: 60ch; }
 .btn {
   display: inline-block; background: var(--accent); color: var(--accent-fg); border: 0; cursor: pointer;
@@ -148,13 +156,13 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 <div class="wrap">
 
   <header>
-    <div class="brandbar"><div class="brand" data-brand>SubMatEx&trade;</div><div class="brandsub">Subject Matter Express for Subject Matter Experts</div></div>
+    <div class="brandbar"><img class="logo" src="assets/submatex-logo.png" alt="SME SubMatEx&trade;" width="900" height="453"></div>
     <p class="welcome">Welcome to <span data-brand>SubMatEx&trade;</span>, a resource for finance, accounting and legal professionals who want to become Subject Matter Experts and get paid to evaluate AI models.</p>
     <div class="kicker">Focused on finance, accounting, and legal professionals with 5 or more years of experience</div>
     <hr class="divider">
     <div class="hero">
     <h1>You know your industry. I'll help you put that expertise to work in AI.</h1>
-    <p class="lede">AI labs pay experienced professionals to review and improve their models (often referred to as &quot;RLHF&quot;, or Reinforcement Learning from Human Feedback; we call it &quot;AI training&quot;). The demand for AI training is booming, with dozens of companies seeking to fill thousands of expert positions...but finding the right opportunity, and figuring out how to land the contract, is confusing, time-consuming, and complicated. But it doesn't have to be! After a year in this business, I've completed hundreds of interviews, assessments, and applications, and I've won multiple AI training contracts. In fact, my best week training AI paid $4,000 (though many averaged between $500-$2,000). I'll help you optimize your chances to find the right AI training job without making all the mistakes that I did - and get you on the road to AI training mastery!<sup class="ast">*</sup><br>- Adam Weiss, Founder, <span data-brand>SubMatEx&trade;</span></p>
+    <blockquote class="quote"><p class="lede">AI labs pay experienced professionals to review and improve their models (often referred to as &quot;RLHF&quot;, or Reinforcement Learning from Human Feedback; we call it &quot;AI training&quot;). The demand for AI training is booming, with dozens of companies seeking to fill thousands of expert positions...but finding the right opportunity, and figuring out how to land the contract, is confusing, time-consuming, and complicated. But it doesn't have to be! After a year in this business, I've completed hundreds of interviews, assessments, and applications, and I've won multiple AI training contracts. In fact, my best week training AI paid $4,000 (though many averaged between $500-$2,000). I'll help you optimize your chances to find the right AI training job without making all the mistakes that I did - and get you on the road to AI training mastery!<sup class="ast">*</sup></p><div class="sig"><img src="assets/adam-weiss.jpg" alt="Adam Weiss" width="640" height="640"><span>Adam Weiss, Founder, <span data-brand>SubMatEx&trade;</span></span></div></blockquote>
     <p class="note foot">*Results and earnings will vary by platform, rate, hours, and other factors. See <a href="#disclaimer">Disclaimer</a> for further information.</p>
     </div>
   </header>

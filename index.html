@@ -212,12 +212,12 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <h2>How do I start?</h2>
     <p>If you are a professional from any of these fields and have five or more years of experience in it, we have a straightforward process to get you into the AI-trainer market and on your way to winning contracts - and it all starts with a simple, and free, 20 minute call. (Placements/contracts not guaranteed.)</p>
     <ol class="steps">
-      <li><strong>A free 20-minute Intro call.</strong> We talk about your background and what you're looking for. <a href="https://calendly.com/ai_advisory/sme_intro_call">Book a call now</a>.</li>
+      <li><strong>A free 20-minute Intro call.</strong> We talk about your background and what you're looking for. <a href="https://calendly.com/ai_advisory/sme_intro_call" target="_blank" rel="noopener">Book a call now</a>.</li>
       <li><strong>We review your profile.</strong> You send your CV and confirm your LinkedIn is current. We review both and run some preliminary searches with our AI tools, at no charge, to see whether it makes sense to work together.</li>
       <li><strong>If it makes sense to proceed (viable potential matches, clear industry-specific experience, etc),</strong> we will invite you to book either a 90-minute &quot;Launch&quot; session with us, or a full 3-hour &quot;Launch+Ascend&quot; package, either of which you may pay for by a secure payment link. If it doesn't make sense, we will tell you candidly and provide feedback, with no charge.</li>
       <li><strong>After payment,</strong> you can book your first 90 minute session, &quot;The Launch&quot;, which will be a 1:1 Zoom (or Gmeet) with Adam or one of our experts, where we will go through the process as described below.</li>
     </ol>
-    <p class="cta"><a class="btn" href="https://calendly.com/ai_advisory/sme_intro_call">Book your free intro call</a></p>
+    <p class="cta"><a class="btn" href="https://calendly.com/ai_advisory/sme_intro_call" target="_blank" rel="noopener">Book your free intro call</a></p>
     <p class="note bignote" style="margin-top:16px">Note: Due to demand, intro calls are limited to Monday through Wednesday, 8am to 5pm Pacific Time. Thursdays and Fridays are held for Launch and Ascend sessions.</p>
   </section>
 
@@ -271,7 +271,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
     </div>
     <p class="note" style="margin-top:16px">Note: 90-minute sessions are currently available Thursdays and Fridays, 8am to 3pm Pacific Time. Availability subject to change.</p>
-    <p style="margin-top:24px"><a class="btn" href="https://calendly.com/ai_advisory/sme_intro_call">Book your free intro call</a></p>
+    <p style="margin-top:24px"><a class="btn" href="https://calendly.com/ai_advisory/sme_intro_call" target="_blank" rel="noopener">Book your free intro call</a></p>
   </section>
 
   <section id="terms" class="narrow">
@@ -292,7 +292,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
     <p>Adam is a 20+ year veteran of Wall Street and finance and a serial entrepreneur. He became interested in AI and model training in 2025, and was hired by Mercor in January as a Subject Matter Expert in Finance. Since then, he's been on other contracts, including as a Senior AI Trainer for Micro1. Adam reports his best week of $4,000 came on his first Mercor contract, which lasted for months. Over the past year, Adam has completed hundreds of AI interviews, skills assessments and applications, and has joined dozens of expert networks and platforms.</p>
     <p>He is now sharing his expertise and using his proprietary tools to help other professionals become SMEs and win AI training contracts.</p>
-    <p><a class="btn" href="https://calendly.com/ai_advisory/sme_intro_call">Book your free intro call</a></p>
+    <p><a class="btn" href="https://calendly.com/ai_advisory/sme_intro_call" target="_blank" rel="noopener">Book your free intro call</a></p>
       </div>
     </div>
   </section>
@@ -384,7 +384,7 @@ document.getElementById("contact-form").addEventListener("submit", function (e) 
   msg.textContent = "Sending...";
   fetch(form.action, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
     .then(function (r) {
-      if (r.ok) { form.reset(); msg.textContent = "Thank you. We'll reply by email."; }
+      if (r.ok) { form.reset(); msg.textContent = "Thank you. We'll reply by email within 1-2 business days."; }
       else { msg.textContent = "Something went wrong. Please try again."; }
     })
     .catch(function () { msg.textContent = "Something went wrong. Please try again."; });

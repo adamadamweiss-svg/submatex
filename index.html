@@ -103,6 +103,8 @@ a { color: var(--accent); }
 .plan { cursor: pointer; border: 2px solid var(--line); transition: border-color .15s; }
 .plan:hover { border-color: var(--accent); }
 .plan:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.plan.disabled { opacity: .5; filter: grayscale(1); cursor: not-allowed; }
+.plan.disabled:hover { border-color: var(--line); }
 .plan.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .sale { margin: -26px -26px 16px; padding: 9px 26px; background: var(--sale); color: var(--sale-fg); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
 .sale.ghost { visibility: hidden; }
@@ -152,8 +154,8 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <hr class="divider">
     <div class="hero">
     <h1>You know your industry. I'll help you put that expertise to work in AI.</h1>
-    <p class="lede">AI labs pay experienced professionals to review and improve their models. Finding the right training job can be slow and confusing - but I figured it out. I've done hundreds of interviews and assessments, and won multiple AI training contracts. My best week training AI paid $4,000. I'll help you optimize your chances to find the right AI training job without making all the mistakes that I did!<sup class="ast">*</sup><br>- Adam Weiss, Founder, <span data-brand>SubMatEx&trade;</span></p>
-    <p class="note foot">*Weekly earnings will vary; most weeks were $500-$2,000 based on task/hourly volume. Results and earnings will vary by platform, rate, hours, and other factors. See <a href="#disclaimer">Disclaimer</a> for further information.</p>
+    <p class="lede">AI labs pay experienced professionals to review and improve their models (often referred to as &quot;RLHF&quot;, or Reinforcement Learning from Human Feedback; we call it &quot;AI training&quot;). The demand for AI training is booming, with dozens of companies seeking to fill thousands of expert positions...but finding the right opportunity, and figuring out how to land the contract, is confusing, time-consuming, and complicated. But it doesn't have to be! After a year in this business, I've completed hundreds of interviews, assessments, and applications, and I've won multiple AI training contracts. In fact, my best week training AI paid $4,000 (though many averaged between $500-$2,000). I'll help you optimize your chances to find the right AI training job without making all the mistakes that I did - and get you on the road to AI training mastery!<sup class="ast">*</sup><br>- Adam Weiss, Founder, <span data-brand>SubMatEx&trade;</span></p>
+    <p class="note foot">*Results and earnings will vary by platform, rate, hours, and other factors. See <a href="#disclaimer">Disclaimer</a> for further information.</p>
     </div>
   </header>
 
@@ -162,7 +164,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <div class="who">
       <div class="who-text">
     <p>Your real-life work experience is valuable, and the companies that build AI models realize it. That's why they are willing to pay for real, qualified feedback when they build and test their models.</p>
-    <p>Professionals with 5 or more years of hands-on experience (in the last 10), ideally in one of the fields below, are currently in demand by the leading AI labs. They are referred to as Subject Matter Experts (SMEs). These are remote, independent-contractor engagements, typically project-based and paid by the hour, not full-time employment. The listings below are samples of some recent contract postings. Note: the contract listings below may not be available, and are only intended as illustrative examples of AI training jobs.</p>
+    <p>Professionals with 5 or more years of hands-on experience (in the last 10), referred to as Subject Matter Experts, are currently in demand by the leading AI labs, especially in the fields below. These AI engagement opportunities are remote, flexible, and paid hourly. These are not W2/full-time employment positions; in fact, most are project-based and may last from weeks to a few months. The listings below are samples of some recent contract postings. Note: the contract listings below may not be available, and are only intended as illustrative examples of AI training jobs.</p>
       </div>
       <img src="assets/who-accounting.jpg" width="800" height="800" alt="A finance professional reviewing reports at her home office" loading="lazy">
     </div>
@@ -208,11 +210,11 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
   <section id="how" class="narrow">
     <h2>How do I start?</h2>
-    <p>If you are a professional from any of these fields and have five or more years of experience in it, we have a straightforward process to get you into the AI-trainer market and on your way to winning contracts - and it all starts with a simple, and free, 20 minute call. (Performance not guaranteed.)</p>
+    <p>If you are a professional from any of these fields and have five or more years of experience in it, we have a straightforward process to get you into the AI-trainer market and on your way to winning contracts - and it all starts with a simple, and free, 20 minute call. (Placements/contracts not guaranteed.)</p>
     <ol class="steps">
       <li><strong>A free 20-minute Intro call.</strong> We talk about your background and what you're looking for. <a href="https://calendly.com/ai_advisory/sme_intro_call">Book a call now</a>.</li>
       <li><strong>We review your profile.</strong> You send your CV and confirm your LinkedIn is current. We review both and run some preliminary searches with our AI tools, at no charge, to see whether it makes sense to work together.</li>
-      <li><strong>If it makes sense to proceed (viable potential matches, clear industry-specific experience, etc),</strong> we will send you a secure payment link and you choose your package (Launch, Ascend or both). If it doesn't make sense, we will tell you candidly and provide feedback, with no charge.</li>
+      <li><strong>If it makes sense to proceed (viable potential matches, clear industry-specific experience, etc),</strong> we will invite you to book either a 90-minute &quot;Launch&quot; session with us, or a full 3-hour &quot;Launch+Ascend&quot; package, either of which you may pay for by a secure payment link. If it doesn't make sense, we will tell you candidly and provide feedback, with no charge.</li>
       <li><strong>After payment,</strong> you can book your first 90 minute session, &quot;The Launch&quot;, which will be a 1:1 Zoom (or Gmeet) with Adam or one of our experts, where we will go through the process as described below.</li>
     </ol>
     <p class="cta"><a class="btn" href="https://calendly.com/ai_advisory/sme_intro_call">Book your free intro call</a></p>
@@ -239,14 +241,14 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
           <li>Create road map for job search</li>
         </ul>      </article>
 
-      <article class="plan" role="radio" tabindex="0" aria-checked="false">
+      <article class="plan disabled" role="radio" tabindex="-1" aria-checked="false" aria-disabled="true">
         <div class="sale ghost" aria-hidden="true">&nbsp;</div>
         <span class="tag none">Second session, add-on</span>
         <h3>SME Ascend</h3>
         <p class="tagline">Right for you if you're an SME looking for more or better gigs</p>
         <div class="price">$399</div>
         <div class="early"></div>
-        <div class="meta">90 minutes</div>
+        <div class="meta">90 minutes &middot; Not currently available on its own</div>
         <ul>
           <li>In-depth training and prep for interviews and assessments</li>
           <li>AI job reviews</li>
@@ -264,7 +266,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
         <div class="meta">Two 90-minute sessions</div>
         <ul>
           <li>Everything in SME Launch and SME Ascend</li>
-          <li>$499 standard when both sessions are purchased at once (Ascend is $399 if purchased separately)</li>
+          <li>$499 standard when both sessions are purchased at once</li>
         </ul>      </article>
 
     </div>
@@ -275,10 +277,10 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   <section id="terms" class="narrow">
     <h2>Requirements and terms</h2>
     <ul class="terms">
-      <li><strong>Requirements:</strong> All SMEs must have: an active LinkedIn profile; a current CV; 5 years or more in a professional vertical; fluent English speaking; a stable internet connection.</li>
+      <li><strong>Requirements:</strong> All SMEs must have an active LinkedIn profile and a current CV that shows 5 years or more in a professional vertical. Most positions require native-level English, and all require a stable internet connection. Some positions are limited to US citizens, or those with the legal ability to work in the US. You will need to prove your identity using some form of official government documentation, and some AI labs will conduct background checks as a matter of course.</li>
       <li><strong>When payment is due:</strong> After we review your LinkedIn profile and CV, and agree to work together, we send a secure Stripe payment link. Payment confirms your session.</li>
       <li><strong>Refunds and cancellation:</strong> No refunds are accepted.</li>
-      <li><strong>Support after sessions:</strong> For thirty (30) calendar days after onboarding, clients may submit questions via email.</li>
+      <li><strong>Support after sessions:</strong> For thirty (30) calendar days after first paid session, clients may submit questions via email.</li>
     </ul>
   </section>
 
@@ -361,6 +363,7 @@ document.querySelectorAll(".plan").forEach(function (card, _, all) {
   function pick() {
     all.forEach(function (c) { var on = c === card; c.classList.toggle("selected", on); c.setAttribute("aria-checked", on ? "true" : "false"); });
   }
+  if (card.classList.contains("disabled")) return;
   card.addEventListener("click", pick);
   card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
 });
